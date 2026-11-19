@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pleno Contas — Os documentos dos teus clientes tratam-se sozinhos</title>
+<meta name="description" content="Plataforma para escritórios de contabilidade em Angola: os clientes enviam os documentos, a plataforma lê e classifica no PGC, e o contabilista só valida e fecha o mês." />
+<style>
+  :root{
+    --azul:#1346AF; --escuro:#0D2F75; --fundo:#EEF1F8; --cartao:#fff;
+    --texto:#1C2333; --suave:#5A6478; --linha:#E2E6F0; --verde:#0E7A4F; --claro:#7FA8F0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{background:var(--cartao);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:10}
+  .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--escuro);text-decoration:none}
+  .logo .simbolo{width:38px;height:38px;border-radius:10px;background:var(--azul);display:flex;align-items:center;justify-content:center;flex:none}
+  nav{display:flex;gap:18px;flex-wrap:wrap}
+  nav a{color:var(--suave);text-decoration:none;font-size:15px;font-weight:600}
+  nav a:hover{color:var(--azul)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:12px;font-size:16px;border:2px solid var(--azul)}
+  .btn.claro{background:#fff;color:var(--azul)}
+  .btn.verde{background:var(--verde);border-color:var(--verde)}
+  .hero{background:linear-gradient(160deg,var(--escuro),var(--azul) 140%);color:#fff;padding:64px 0 72px}
+  .hero h1{font-size:42px;line-height:1.15;letter-spacing:-0.02em;max-width:640px}
+  .hero h1 .destaque{color:var(--claro)}
+  .hero p{font-size:19px;color:#D7E2FA;max-width:600px;margin:20px 0 30px}
+  .hero .acoes{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:44px;align-items:center}
+  .video-box{display:flex;justify-content:center}
+  .video-box video{width:min(300px,80vw);border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,0.35);background:#000}
+  section{padding:64px 0}
+  h2{font-size:30px;letter-spacing:-0.01em;margin-bottom:10px}
+  .sub{color:var(--suave);font-size:17px;max-width:680px;margin-bottom:34px}
+  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .passo{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:24px 20px}
+  .passo .num{width:42px;height:42px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .passo h3{font-size:17px;margin-bottom:6px}
+  .passo p{font-size:15px;color:var(--suave)}
+  .grelha{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:26px 24px}
+  .cartao h3{font-size:18px;margin-bottom:8px}
+  .cartao p{font-size:15.5px;color:var(--suave)}
+  .faixa{background:var(--cartao);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .preco-box{max-width:640px;margin:0 auto;background:var(--cartao);border:2px solid var(--azul);border-radius:22px;padding:36px;text-align:center}
+  .preco-box .valor{font-size:46px;font-weight:900;color:var(--escuro)}
+  .preco-box .ou{color:var(--suave);margin:10px 0}
+  .preco-box ul{list-style:none;margin:22px 0;text-align:left}
+  .preco-box li{padding:9px 0;border-bottom:1px solid var(--linha);font-size:16px}
+  .preco-box li:last-child{border-bottom:none}
+  .preco-box li b{color:var(--azul)}
+  details{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:16.5px}
+  details p{color:var(--suave);font-size:15.5px;margin-top:8px}
+  .cta-final{background:linear-gradient(160deg,var(--escuro),var(--azul) 140%);color:#fff;text-align:center;padding:64px 0}
+  .cta-final h2{color:#fff}
+  .cta-final p{color:#D7E2FA;margin-bottom:28px}
+  footer{padding:30px 0;color:var(--suave);font-size:14px;text-align:center}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero h1{font-size:33px}
+    .passos{grid-template-columns:1fr 1fr}
+    .grelha{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){ .passos{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap topo">
+    <a class="logo" href="#">
+      <span class="simbolo">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2" opacity="0.5"/><rect x="3" y="13" width="8" height="8" rx="2" opacity="0.5"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+      </span>
+      Pleno Contas
+    </a>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#preco">Preço</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <a class="btn" href="https://plataforma-contas-servidor.onrender.com">Começar teste grátis</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Os documentos dos teus clientes <span class="destaque">tratam-se sozinhos.</span></h1>
+      <p>O Pleno Contas é a plataforma para escritórios de contabilidade onde os clientes enviam os documentos por uma área própria, a plataforma lê-os e classifica-os automaticamente no PGC, e o contabilista só tem de validar e fechar o mês.</p>
+      <div class="acoes">
+        <a class="btn" href="https://plataforma-contas-servidor.onrender.com">Teste grátis de 7 dias</a>
+        <a class="btn claro" href="https://wa.me/244934015657?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pleno%20Contas.">Pedir demonstração</a>
+      </div>
+    </div>
+    <div class="video-box">
+      <video src="video-demonstracao.mp4" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="sub">O mês de cada empresa anda em quatro passos, e vês sempre em que passo está cada cliente.</p>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Receber</h3><p>O cliente envia faturas, recibos e extratos pela área dele, por foto ou PDF. Fica tudo registado, com data e origem. Acabou a caça aos documentos.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Tratar</h3><p>A plataforma lê cada documento: emitente, NIF, datas, valores e linhas. Nada de digitar à mão.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Rever</h3><p>Cada documento chega com a classificação no PGC angolano sugerida e explicada. O contabilista valida com um toque. Sem validação, nada entra.</p></div>
+      <div class="passo"><div class="num">4</div><h3>Fechar</h3><p>Demonstração de resultados, mapa de IVA e balancete a partir dos documentos validados, com exportação em PDF e dos lançamentos para o Primavera, em partida dobrada.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beneficios" class="faixa">
+  <div class="wrap">
+    <h2>Feito para o trabalho real do escritório</h2>
+    <p class="sub">Não é outro sistema para aprenderes do zero. É a camada que trata dos documentos antes de eles chegarem à contabilidade.</p>
+    <div class="grelha">
+      <div class="cartao"><h3>Os clientes entregam sozinhos</h3><p>Cada empresa cliente tem a sua área de envio, com acesso próprio. Os documentos chegam organizados por empresa e por mês, mesmo que o cliente envie pelo telemóvel.</p></div>
+      <div class="cartao"><h3>Leitura automática</h3><p>Fotos e PDFs são lidos automaticamente, incluindo extratos bancários. O arquivo fica pesquisável por emitente, NIF, número e conteúdo.</p></div>
+      <div class="cartao"><h3>PGC angolano, com explicação</h3><p>A sugestão de classificação vem com o motivo, e a plataforma aprende com as tuas correções por emitente. O plano é o oficial: Decreto 82/01, com o IVA na conta 34.5.</p></div>
+      <div class="cartao"><h3>O contabilista manda</h3><p>A plataforma sugere, o contabilista decide. Nenhum lançamento nasce de uma sugestão não validada.</p></div>
+      <div class="cartao"><h3>Vendas pelo SAF-T</h3><p>Importas o SAF-T (AO) das vendas sem duplicar documentos e sem redigitar faturas.</p></div>
+      <div class="cartao"><h3>Liga ao teu Primavera</h3><p>Exportas os lançamentos do mês em partida dobrada, prontos a importar no Primavera V10 que já usas. Não tens de trocar de sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="dados">
+  <div class="wrap">
+    <h2>Os dados dos teus clientes, tratados a sério</h2>
+    <p class="sub">Documentos de contabilidade são informação sensível. O tratamento foi notificado à Agência de Proteção de Dados (Lei n.º 22/11) e cada escritório só vê os seus dados.</p>
+    <div class="duas">
+      <div class="cartao"><h3>Na nuvem, sem instalares nada</h3><p>Servidores na União Europeia, ligação encriptada, contas separadas por escritório e senhas protegidas. Acedes do escritório, de casa ou do telemóvel, e os clientes enviam de onde estiverem.</p></div>
+      <div class="cartao"><h3>Com cópia sempre contigo</h3><p>Os documentos e as exportações são teus: descarregas os relatórios em PDF e os lançamentos quando quiseres. Escritórios com exigências especiais de tratamento de dados podem falar connosco sobre a variante de instalação local, em que a plataforma corre na própria rede do escritório.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preco" class="faixa">
+  <div class="wrap">
+    <h2>Preço simples</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">Uma só subscrição, sem pacotes confusos. Começas com 7 dias grátis, sem cartão.</p>
+    <div class="preco-box">
+      <div class="valor">25.000 Kz<span style="font-size:20px;color:var(--suave)">/mês</span></div>
+      <div class="ou">ou 250.000 Kz/ano, com 2 meses grátis</div>
+      <ul>
+        <li>Até <b>25 empresas clientes</b> por escritório</li>
+        <li>Até <b>5 utilizadores</b> da equipa</li>
+        <li><b>10 GB</b> de armazenamento de documentos</li>
+        <li><b>100 leituras automáticas por IA</b> por dia</li>
+        <li>Área de envio para os teus clientes, demonstrações e exportações incluídas</li>
+      </ul>
+      <a class="btn" href="https://plataforma-contas-servidor.onrender.com">Começar o teste grátis</a>
+      <p style="color:var(--suave);font-size:14.5px;margin-top:16px">Precisas de mais empresas ou de limites maiores? Fala connosco: fazemos uma subscrição personalizada à medida do teu escritório.</p>
+    </div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <p class="sub">As respostas diretas às perguntas que os escritórios fazem primeiro.</p>
+    <details><summary>Isto substitui o meu Primavera?</summary><p>Não. O Pleno Contas trata da recolha, leitura e classificação dos documentos e entrega-te os lançamentos prontos a importar no Primavera. Continuas a trabalhar no sistema que já conheces.</p></details>
+    <details><summary>A classificação é automática? Posso confiar?</summary><p>A plataforma sugere a conta do PGC com o motivo da sugestão, e aprende com as tuas validações. Nada é lançado sem a validação do contabilista, por isso o controlo final é sempre teu.</p></details>
+    <details><summary>Os meus clientes conseguem usar a área de envio?</summary><p>Sim. É uma página simples: entrar, escolher o ficheiro ou a foto e enviar. Funciona no telemóvel e, se a ligação falhar, o envio fica em fila e sai quando houver rede.</p></details>
+    <details><summary>E os dados dos meus clientes?</summary><p>Cada escritório tem a sua conta isolada e só vê os seus dados. O tratamento foi notificado à APD ao abrigo da Lei n.º 22/11, e os Termos de Utilização e a Política de Privacidade estão dentro da plataforma, com aceitação obrigatória no primeiro acesso.</p></details>
+    <details><summary>Como pago a subscrição?</summary><p>Por Multicaixa Express ou referência, através da WiPay, dentro da própria plataforma, na área Subscrição.</p></details>
+    <details><summary>O teste grátis obriga a alguma coisa?</summary><p>Não. São 7 dias para usares com empresas reais. No fim, subscreves ou a conta fica bloqueada para novas empresas. Sem cartão e sem compromisso.</p></details>
+  </div>
+</section>
+
+<div class="cta-final">
+  <div class="wrap">
+    <h2>Vê o teu escritório a trabalhar assim</h2>
+    <p>Uma demonstração de 10 minutos no teu telemóvel, com documentos reais. Depois decides com o teste de 7 dias.</p>
+    <a class="btn verde" href="https://wa.me/244934015657?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pleno%20Contas.">Pedir a demonstração no WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Pleno Contas · Eliseu Manuel · NIF 005866394LA048 · Luanda, Angola<br/>
+    Uma plataforma para escritórios de contabilidade. Não substitui o julgamento profissional do contabilista.
+  </div>
+</footer>
+
+</body>
+</html>
