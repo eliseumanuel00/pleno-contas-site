@@ -5,70 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Pleno Contas — Os documentos dos teus clientes tratam-se sozinhos</title>
 <meta name="description" content="Plataforma para escritórios de contabilidade em Angola: os clientes enviam os documentos, a plataforma lê e classifica no PGC, e o contabilista só valida e fecha o mês." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pleno Contas — contabilidade sem caça aos documentos" />
+<meta property="og:description" content="Os clientes enviam, a plataforma lê e classifica no PGC angolano, e o contabilista só valida e fecha o mês. Teste grátis de 7 dias." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='25' height='25' rx='6' fill='%231346AF'/%3E%3Crect x='34' y='5' width='25' height='25' rx='6' fill='%237FA8F0'/%3E%3Crect x='5' y='34' width='25' height='25' rx='6' fill='%230D2F75'/%3E%3Crect x='34' y='34' width='25' height='25' rx='6' fill='%230E7A4F'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pleno Contas","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Plataforma para escritórios de contabilidade em Angola: receção de documentos dos clientes, leitura automática, classificação no PGC e fecho do mês com exportação para o Primavera V10.","offers":{"@type":"Offer","price":"25000","priceCurrency":"AOA"}}
+</script>
 <style>
   :root{
-    --azul:#1346AF; --escuro:#0D2F75; --fundo:#EEF1F8; --cartao:#fff;
+    --azul:#1346AF; --escuro:#0D2F75; --noite:#0A2560; --fundo:#EEF1F8; --cartao:#fff;
     --texto:#1C2333; --suave:#5A6478; --linha:#E2E6F0; --verde:#0E7A4F; --claro:#7FA8F0;
+    --sombra:0 18px 40px rgba(13,47,117,.10);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.55}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{background:var(--cartao);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:10}
-  .topo{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;flex-wrap:wrap}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--escuro);text-decoration:none}
-  .logo .simbolo{width:38px;height:38px;border-radius:10px;background:var(--azul);display:flex;align-items:center;justify-content:center;flex:none}
-  nav{display:flex;gap:18px;flex-wrap:wrap}
+  body{font-family:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.logo{font-family:"Manrope","Inter",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--claro);outline-offset:2px;border-radius:6px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+  .topo{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:14px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--escuro);text-decoration:none;letter-spacing:-.01em}
+  nav{display:flex;gap:20px;flex-wrap:wrap}
   nav a{color:var(--suave);text-decoration:none;font-size:15px;font-weight:600}
   nav a:hover{color:var(--azul)}
-  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:12px;font-size:16px;border:2px solid var(--azul)}
+  .btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:700;padding:13px 26px;border-radius:12px;font-size:16px;border:2px solid var(--azul);transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(19,70,175,.28)}
   .btn.claro{background:#fff;color:var(--azul)}
   .btn.verde{background:var(--verde);border-color:var(--verde)}
-  .hero{background:linear-gradient(160deg,var(--escuro),var(--azul) 140%);color:#fff;padding:64px 0 72px}
-  .hero h1{font-size:42px;line-height:1.15;letter-spacing:-0.02em;max-width:640px}
+  .btn.topo-btn{padding:10px 18px;font-size:15px}
+
+  .hero{background:radial-gradient(1100px 480px at 85% -10%,rgba(127,168,240,.35),transparent 60%),linear-gradient(155deg,var(--noite),var(--escuro) 45%,var(--azul) 135%);color:#fff;padding:72px 0 84px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .selo{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);color:#D7E2FA;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+  .selo .ponto{width:8px;height:8px;border-radius:50%;background:#3ED598;flex:none}
+  .hero h1{font-size:44px;line-height:1.13;letter-spacing:-.02em;font-weight:800}
   .hero h1 .destaque{color:var(--claro)}
-  .hero p{font-size:19px;color:#D7E2FA;max-width:600px;margin:20px 0 30px}
+  .hero p.lead{font-size:18.5px;color:#D7E2FA;max-width:580px;margin:22px 0 30px}
   .hero .acoes{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:44px;align-items:center}
-  .video-box{display:flex;justify-content:center}
-  .video-box video{width:min(300px,80vw);border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,0.35);background:#000}
-  section{padding:64px 0}
-  h2{font-size:30px;letter-spacing:-0.01em;margin-bottom:10px}
-  .sub{color:var(--suave);font-size:17px;max-width:680px;margin-bottom:34px}
+  .confianca{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
+  .confianca span{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:#E7EDFC;font-weight:600}
+  .confianca svg{flex:none}
+  .moldura{display:flex;justify-content:center}
+  .telefone{width:min(290px,78vw);background:#0B1220;border-radius:38px;padding:10px;box-shadow:0 34px 70px rgba(0,0,0,.45)}
+  .telefone video{width:100%;display:block;border-radius:29px;background:#000}
+  .telefone .legenda{color:#9FB4DE;font-size:12.5px;text-align:center;padding:9px 4px 3px}
+
+  section{padding:72px 0}
+  .etiqueta{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--azul);margin-bottom:10px}
+  h2{font-size:31px;letter-spacing:-.015em;margin-bottom:10px;font-weight:800}
+  .sub{color:var(--suave);font-size:17px;max-width:700px;margin-bottom:36px}
+  .faixa{background:var(--cartao);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+
   .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .passo{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:24px 20px}
-  .passo .num{width:42px;height:42px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .passo{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:26px 22px;box-shadow:var(--sombra)}
+  .passo .num{width:42px;height:42px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-family:"Manrope",sans-serif}
   .passo h3{font-size:17px;margin-bottom:6px}
   .passo p{font-size:15px;color:var(--suave)}
+
   .grelha{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:26px 24px}
-  .cartao h3{font-size:18px;margin-bottom:8px}
+  .cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:28px 24px;box-shadow:var(--sombra)}
+  .cartao .icone{width:46px;height:46px;border-radius:13px;background:var(--fundo);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .cartao h3{font-size:17.5px;margin-bottom:8px}
   .cartao p{font-size:15.5px;color:var(--suave)}
-  .faixa{background:var(--cartao);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
   .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .preco-box{max-width:640px;margin:0 auto;background:var(--cartao);border:2px solid var(--azul);border-radius:22px;padding:36px;text-align:center}
-  .preco-box .valor{font-size:46px;font-weight:900;color:var(--escuro)}
-  .preco-box .ou{color:var(--suave);margin:10px 0}
-  .preco-box ul{list-style:none;margin:22px 0;text-align:left}
-  .preco-box li{padding:9px 0;border-bottom:1px solid var(--linha);font-size:16px}
+  .duas .cartao{box-shadow:none}
+
+  .preco-box{max-width:660px;margin:0 auto;background:var(--cartao);border:2px solid var(--azul);border-radius:24px;padding:40px 38px;text-align:center;box-shadow:0 24px 50px rgba(13,47,117,.14)}
+  .preco-box .valor{font-family:"Manrope",sans-serif;font-size:48px;font-weight:800;color:var(--escuro);letter-spacing:-.02em}
+  .preco-box .valor small{font-size:20px;color:var(--suave);font-weight:600}
+  .preco-box .ou{color:var(--suave);margin:8px 0 4px}
+  .preco-box ul{list-style:none;margin:24px 0;text-align:left}
+  .preco-box li{padding:10px 0 10px 30px;border-bottom:1px solid var(--linha);font-size:16px;position:relative}
   .preco-box li:last-child{border-bottom:none}
+  .preco-box li::before{content:"";position:absolute;left:2px;top:15px;width:16px;height:16px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E7A4F' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
   .preco-box li b{color:var(--azul)}
-  details{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:18px 22px;margin-bottom:12px}
-  summary{font-weight:700;cursor:pointer;font-size:16.5px}
-  details p{color:var(--suave);font-size:15.5px;margin-top:8px}
-  .cta-final{background:linear-gradient(160deg,var(--escuro),var(--azul) 140%);color:#fff;text-align:center;padding:64px 0}
+
+  details{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:19px 22px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:16.5px;font-family:"Manrope",sans-serif;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;color:var(--azul);font-weight:800;line-height:1}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--suave);font-size:15.5px;margin-top:9px}
+
+  .cta-final{background:radial-gradient(800px 340px at 50% -20%,rgba(127,168,240,.30),transparent 60%),linear-gradient(155deg,var(--noite),var(--azul) 140%);color:#fff;text-align:center;padding:72px 0}
   .cta-final h2{color:#fff}
-  .cta-final p{color:#D7E2FA;margin-bottom:28px}
-  footer{padding:30px 0;color:var(--suave);font-size:14px;text-align:center}
-  @media (max-width:860px){
+  .cta-final p{color:#D7E2FA;margin:0 auto 28px;max-width:560px}
+  footer{padding:34px 0;color:var(--suave);font-size:14px;text-align:center;line-height:1.7}
+
+  .revela{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .revela.visivel{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .revela{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
-    .hero h1{font-size:33px}
+    .hero h1{font-size:34px}
     .passos{grid-template-columns:1fr 1fr}
     .grelha{grid-template-columns:1fr}
     .duas{grid-template-columns:1fr}
   }
-  @media (max-width:520px){ .passos{grid-template-columns:1fr} }
+  @media (max-width:540px){ .passos{grid-template-columns:1fr} section{padding:54px 0} }
 </style>
 </head>
 <body>
@@ -76,7 +116,7 @@
 <header>
   <div class="wrap topo">
     <a class="logo" href="#">
-      <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true"><rect x="5" y="5" width="25" height="25" rx="6" fill="#1346AF"/><rect x="34" y="5" width="25" height="25" rx="6" fill="#7FA8F0"/><rect x="5" y="34" width="25" height="25" rx="6" fill="#0D2F75"/><rect x="34" y="34" width="25" height="25" rx="6" fill="#0E7A4F"/></svg>
+      <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect x="5" y="5" width="25" height="25" rx="6" fill="#1346AF"/><rect x="34" y="5" width="25" height="25" rx="6" fill="#7FA8F0"/><rect x="5" y="34" width="25" height="25" rx="6" fill="#0D2F75"/><rect x="34" y="34" width="25" height="25" rx="6" fill="#0E7A4F"/></svg>
       Pleno Contas
     </a>
     <nav>
@@ -85,71 +125,85 @@
       <a href="#preco">Preço</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn" href="https://plataforma-contas-servidor.onrender.com">Começar teste grátis</a>
+    <a class="btn topo-btn" href="https://plataforma-contas-servidor.onrender.com">Começar teste grátis</a>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap hero-grid">
     <div>
+      <span class="selo"><span class="ponto"></span> Para escritórios de contabilidade em Angola</span>
       <h1>Os documentos dos teus clientes <span class="destaque">tratam-se sozinhos.</span></h1>
-      <p>O Pleno Contas é a plataforma para escritórios de contabilidade onde os clientes enviam os documentos por uma área própria, a plataforma lê-os e classifica-os automaticamente no PGC, e o contabilista só tem de validar e fechar o mês.</p>
+      <p class="lead">O Pleno Contas é a plataforma para escritórios de contabilidade onde os clientes enviam os documentos por uma área própria, a plataforma lê-os e classifica-os automaticamente no PGC, e o contabilista só tem de validar e fechar o mês.</p>
       <div class="acoes">
         <a class="btn" href="https://plataforma-contas-servidor.onrender.com">Teste grátis de 7 dias</a>
         <a class="btn claro" href="https://wa.me/244934015657?text=Ol%C3%A1!%20Quero%20uma%20demonstra%C3%A7%C3%A3o%20do%20Pleno%20Contas.">Pedir demonstração</a>
       </div>
+      <div class="confianca">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> PGC angolano (Decreto 82/01)</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Exporta para o Primavera V10</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Dados notificados à APD</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Sem cartão para testar</span>
+      </div>
     </div>
-    <div class="video-box">
-      <video src="video-demonstracao.mp4" controls playsinline preload="metadata"></video>
+    <div class="moldura">
+      <div class="telefone">
+        <video src="video-demonstracao.mp4" controls playsinline preload="metadata" aria-label="Vídeo de demonstração do Pleno Contas"></video>
+        <div class="legenda">Demonstração de 48 segundos</div>
+      </div>
     </div>
   </div>
 </div>
 
 <section id="como-funciona">
   <div class="wrap">
-    <h2>Como funciona</h2>
-    <p class="sub">O mês de cada empresa anda em quatro passos, e vês sempre em que passo está cada cliente.</p>
+    <p class="etiqueta">Como funciona</p>
+    <h2>O mês de cada cliente em quatro passos</h2>
+    <p class="sub">Vês sempre em que passo está cada empresa. Sem folhas de cálculo paralelas nem pastas perdidas no WhatsApp.</p>
     <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Receber</h3><p>O cliente envia faturas, recibos e extratos pela área dele, por foto ou PDF. Fica tudo registado, com data e origem. Acabou a caça aos documentos.</p></div>
-      <div class="passo"><div class="num">2</div><h3>Tratar</h3><p>A plataforma lê cada documento: emitente, NIF, datas, valores e linhas. Nada de digitar à mão.</p></div>
-      <div class="passo"><div class="num">3</div><h3>Rever</h3><p>Cada documento chega com a classificação no PGC angolano sugerida e explicada. O contabilista valida com um toque. Sem validação, nada entra.</p></div>
-      <div class="passo"><div class="num">4</div><h3>Fechar</h3><p>Demonstração de resultados, mapa de IVA e balancete a partir dos documentos validados, com exportação em PDF e dos lançamentos para o Primavera, em partida dobrada.</p></div>
+      <div class="passo revela"><div class="num">1</div><h3>Receber</h3><p>O cliente envia faturas, recibos e extratos pela área dele, por foto ou PDF. Fica tudo registado, com data e origem. Acabou a caça aos documentos.</p></div>
+      <div class="passo revela"><div class="num">2</div><h3>Tratar</h3><p>A plataforma lê cada documento: emitente, NIF, datas, valores e linhas. Nada de digitar à mão.</p></div>
+      <div class="passo revela"><div class="num">3</div><h3>Rever</h3><p>Cada documento chega com a classificação no PGC angolano sugerida e explicada. O contabilista valida com um toque. Sem validação, nada entra.</p></div>
+      <div class="passo revela"><div class="num">4</div><h3>Fechar</h3><p>Demonstração de resultados, mapa de IVA e balancete a partir dos documentos validados, com exportação em PDF e dos lançamentos para o Primavera, em partida dobrada.</p></div>
     </div>
   </div>
 </section>
 
 <section id="beneficios" class="faixa">
   <div class="wrap">
+    <p class="etiqueta">Benefícios</p>
     <h2>Feito para o trabalho real do escritório</h2>
     <p class="sub">Não é outro sistema para aprenderes do zero. É a camada que trata dos documentos antes de eles chegarem à contabilidade.</p>
     <div class="grelha">
-      <div class="cartao"><h3>Os clientes entregam sozinhos</h3><p>Cada empresa cliente tem a sua área de envio, com acesso próprio. Os documentos chegam organizados por empresa e por mês, mesmo que o cliente envie pelo telemóvel.</p></div>
-      <div class="cartao"><h3>Leitura automática</h3><p>Fotos e PDFs são lidos automaticamente, incluindo extratos bancários. O arquivo fica pesquisável por emitente, NIF, número e conteúdo.</p></div>
-      <div class="cartao"><h3>PGC angolano, com explicação</h3><p>A sugestão de classificação vem com o motivo, e a plataforma aprende com as tuas correções por emitente. O plano é o oficial: Decreto 82/01, com o IVA na conta 34.5.</p></div>
-      <div class="cartao"><h3>O contabilista manda</h3><p>A plataforma sugere, o contabilista decide. Nenhum lançamento nasce de uma sugestão não validada.</p></div>
-      <div class="cartao"><h3>Vendas pelo SAF-T</h3><p>Importas o SAF-T (AO) das vendas sem duplicar documentos e sem redigitar faturas.</p></div>
-      <div class="cartao"><h3>Liga ao teu Primavera</h3><p>Exportas os lançamentos do mês em partida dobrada, prontos a importar no Primavera V10 que já usas. Não tens de trocar de sistema.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 16.5V19a1.5 1.5 0 001.5 1.5h13A1.5 1.5 0 0020 19v-2.5"/></svg></div><h3>Os clientes entregam sozinhos</h3><p>Cada empresa cliente tem a sua área de envio, com acesso próprio. Os documentos chegam organizados por empresa e por mês, mesmo que o cliente envie pelo telemóvel.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Leitura automática</h3><p>Fotos e PDFs são lidos automaticamente, incluindo extratos bancários. O arquivo fica pesquisável por emitente, NIF, número e conteúdo.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H6.5A2.5 2.5 0 004 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/></svg></div><h3>PGC angolano, com explicação</h3><p>A sugestão de classificação vem com o motivo, e a plataforma aprende com as tuas correções por emitente. O plano é o oficial: Decreto 82/01, com o IVA na conta 34.5.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><h3>O contabilista manda</h3><p>A plataforma sugere, o contabilista decide. Nenhum lançamento nasce de uma sugestão não validada.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5M9 14h6M9 17h6"/></svg></div><h3>Vendas pelo SAF-T</h3><p>Importas o SAF-T (AO) das vendas sem duplicar documentos e sem redigitar faturas.</p></div>
+      <div class="cartao revela"><div class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1346AF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h13M8 12h13M8 17h13"/><path d="M3.5 7h.01M3.5 12h.01M3.5 17h.01" stroke-width="2.6"/></svg></div><h3>Liga ao teu Primavera</h3><p>Exportas os lançamentos do mês em partida dobrada, prontos a importar no Primavera V10 que já usas. Não tens de trocar de sistema.</p></div>
     </div>
   </div>
 </section>
 
 <section id="dados">
   <div class="wrap">
+    <p class="etiqueta">Dados e privacidade</p>
     <h2>Os dados dos teus clientes, tratados a sério</h2>
     <p class="sub">Documentos de contabilidade são informação sensível. O tratamento foi notificado à Agência de Proteção de Dados (Lei n.º 22/11) e cada escritório só vê os seus dados.</p>
     <div class="duas">
-      <div class="cartao"><h3>Na nuvem, sem instalares nada</h3><p>Servidores na União Europeia, ligação encriptada, contas separadas por escritório e senhas protegidas. Acedes do escritório, de casa ou do telemóvel, e os clientes enviam de onde estiverem.</p></div>
-      <div class="cartao"><h3>Com cópia sempre contigo</h3><p>Os documentos e as exportações são teus: descarregas os relatórios em PDF e os lançamentos quando quiseres. Escritórios com exigências especiais de tratamento de dados podem falar connosco sobre a variante de instalação local, em que a plataforma corre na própria rede do escritório.</p></div>
+      <div class="cartao revela"><h3>Na nuvem, sem instalares nada</h3><p>Servidores na União Europeia, ligação encriptada, contas separadas por escritório e senhas protegidas. Acedes do escritório, de casa ou do telemóvel, e os clientes enviam de onde estiverem.</p></div>
+      <div class="cartao revela"><h3>Com cópia sempre contigo</h3><p>Os documentos e as exportações são teus: descarregas os relatórios em PDF e os lançamentos quando quiseres. Escritórios com exigências especiais de tratamento de dados podem falar connosco sobre a variante de instalação local, em que a plataforma corre na própria rede do escritório.</p></div>
     </div>
   </div>
 </section>
 
 <section id="preco" class="faixa">
   <div class="wrap">
-    <h2>Preço simples</h2>
-    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">Uma só subscrição, sem pacotes confusos. Começas com 7 dias grátis, sem cartão.</p>
-    <div class="preco-box">
-      <div class="valor">25.000 Kz<span style="font-size:20px;color:var(--suave)">/mês</span></div>
+    <p class="etiqueta" style="text-align:center">Preço</p>
+    <h2 style="text-align:center">Preço simples, sem pacotes confusos</h2>
+    <p class="sub" style="margin-left:auto;margin-right:auto;text-align:center">Uma só subscrição. Começas com 7 dias grátis, sem cartão.</p>
+    <div class="preco-box revela">
+      <div class="valor">25.000 Kz<small>/mês</small></div>
       <div class="ou">ou 250.000 Kz/ano, com 2 meses grátis</div>
       <ul>
         <li>Até <b>25 empresas clientes</b> por escritório</li>
@@ -166,8 +220,9 @@
 
 <section id="perguntas">
   <div class="wrap">
-    <h2>Perguntas frequentes</h2>
-    <p class="sub">As respostas diretas às perguntas que os escritórios fazem primeiro.</p>
+    <p class="etiqueta">Perguntas frequentes</p>
+    <h2>As respostas diretas</h2>
+    <p class="sub">Às perguntas que os escritórios fazem primeiro.</p>
     <details><summary>Isto substitui o meu Primavera?</summary><p>Não. O Pleno Contas trata da recolha, leitura e classificação dos documentos e entrega-te os lançamentos prontos a importar no Primavera. Continuas a trabalhar no sistema que já conheces.</p></details>
     <details><summary>A classificação é automática? Posso confiar?</summary><p>A plataforma sugere a conta do PGC com o motivo da sugestão, e aprende com as tuas validações. Nada é lançado sem a validação do contabilista, por isso o controlo final é sempre teu.</p></details>
     <details><summary>Os meus clientes conseguem usar a área de envio?</summary><p>Sim. É uma página simples: entrar, escolher o ficheiro ou a foto e enviar. Funciona no telemóvel e, se a ligação falhar, o envio fica em fila e sai quando houver rede.</p></details>
@@ -192,5 +247,15 @@
   </div>
 </footer>
 
+<script>
+  (function(){
+    var els = document.querySelectorAll(".revela");
+    if(!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("visivel"); }); return; }
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("visivel"); io.unobserve(en.target); } });
+    },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
 </body>
 </html>
